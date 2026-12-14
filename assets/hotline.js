@@ -74,7 +74,12 @@
     call.id = "chef-call";
     call.href = "tel:" + phone.e164;
     call.append(node("span", "Call the Big Chef Dog"), node("span", phone.display || phone.e164, "chef-call-number"));
-    inner.append(call);
+    const booth = node("a", "Open the intergalactic phone booth", "button chef-call");
+    booth.id = "chef-booth";
+    booth.href = "https://big-chef-dog-hotline.diamond-mind-4788.chatgpt.site/";
+    booth.target = "_blank";
+    booth.rel = "noopener noreferrer";
+    inner.append(call, booth);
   } else {
     inner.append(node("p", preview ? "The telephone link is not available in this preview." : "The telephone link isn’t available yet.", "chef-preview-note"));
   }
